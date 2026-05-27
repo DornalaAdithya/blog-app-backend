@@ -19,10 +19,24 @@ The application is structured to separate concerns, making the codebase maintain
 
 ### 1. APIs (Routes and Controllers)
 The `APIs` directory contains the core business logic and routing definitions. The application implements role-based access control with distinct APIs for different user types:
-*   **AdminAPI**: Handles operations restricted to administrators, such as managing users and overseeing platform content.
-*   **AuthorAPI**: Provides endpoints for content creators to draft, publish, edit, and delete their own blog articles.
-*   **UserAPI**: Manages regular user operations, such as registration, profile management, and interaction with published content.
-*   **Common-API**: Contains shared endpoints accessible by multiple roles (e.g., public article retrieval, shared login mechanics).
+
+*   **AdminAPI** (`/admin-api`): Handles operations restricted to administrators.
+    *   `PUT /users/block`: Deactivates a user account, preventing them from logging in.
+    *   `PUT /users/unblock`: Reactivates a previously blocked user account.
+*   **AuthorAPI** (`/author-api`): Provides endpoints for content creators.
+    *   `POST /users`: Registers a new author in the system.
+    *   `POST /articles`: Creates a new blog article.
+    *   `GET /articles/:authorId`: Retrieves all articles written by a specific author.
+    *   `PUT /articles`: Edits the content or title of an existing article.
+    *   `DELETE /articles`: Performs a soft delete on an article (marks it as inactive without permanently removing it from the database).
+*   **UserAPI** (`/user-api`): Manages regular user operations and interactions.
+    *   `POST /users`: Registers a new regular user.
+    *   `GET /articles`: Retrieves all published articles available on the platform.
+    *   `POST /articles`: Allows a user to post a comment on a specific article.
+*   **Common-API** (`/common-api`): Contains shared endpoints accessible by Admin, Author, and User roles.
+    *   `POST /login`: Authenticates credentials and issues an HTTP-only cookie containing the JWT.
+    *   `GET /logout`: Clears the JWT cookie to end the user session securely.
+    *   `PUT /change-password`: Allows an authenticated user to securely update their password.
 
 ### 2. Models
 The `models` directory defines the data structure and schema validation rules using Mongoose.
